@@ -132,7 +132,7 @@ class OrderRepository:
     async def get_stats(self) -> OrderStats:
         return await self.get_stats_for_period()
 
-    async def get_popular_products(self, limit: int = 10) -> list[PopularProduct]:
+    async def get_popular_products(self, limit: int = 20) -> list[PopularProduct]:
         """Rank product names by how many order records share the name."""
         stmt = (
             select(func.min(Order.title), func.count(Order.id).label("copies"))

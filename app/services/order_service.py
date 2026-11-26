@@ -92,7 +92,7 @@ class OrderService:
     async def get_stats(self) -> OrderStats:
         return await self.repository.get_stats()
 
-    async def get_popular_products(self, limit: int = 10) -> list[PopularProduct]:
+    async def get_popular_products(self, limit: int = 20) -> list[PopularProduct]:
         return await self.repository.get_popular_products(limit=limit)
 
     async def get_month_stats(self, year: int, month: int) -> OrderStats:

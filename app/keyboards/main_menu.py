@@ -28,7 +28,17 @@ def settings_kb() -> InlineKeyboardMarkup:
 def stats_kb() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         inline_keyboard=[
+            [InlineKeyboardButton(text="🏆 Самые популярные товары", callback_data="stats:popular")],
             [InlineKeyboardButton(text="📅 Статистика по месяцам", callback_data="stats:monthly")],
+            [InlineKeyboardButton(text="🖤 В главное меню", callback_data=SimpleAction(action="back_main").pack())],
+        ]
+    )
+
+
+def popular_products_kb() -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [InlineKeyboardButton(text="📊 К статистике", callback_data="menu:stats")],
             [InlineKeyboardButton(text="🖤 В главное меню", callback_data=SimpleAction(action="back_main").pack())],
         ]
     )

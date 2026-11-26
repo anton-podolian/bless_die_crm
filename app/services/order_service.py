@@ -8,6 +8,7 @@ from app.models.order import Order, OrderStatus
 from app.repositories.order_repository import (
     OrderRepository,
     OrderStats,
+    PopularProduct,
     SortOption,
     StatusFilter,
 )
@@ -90,6 +91,9 @@ class OrderService:
 
     async def get_stats(self) -> OrderStats:
         return await self.repository.get_stats()
+
+    async def get_popular_products(self, limit: int = 10) -> list[PopularProduct]:
+        return await self.repository.get_popular_products(limit=limit)
 
     async def get_month_stats(self, year: int, month: int) -> OrderStats:
         """Return stats for orders created in a Kyiv calendar month."""

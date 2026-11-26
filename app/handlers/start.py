@@ -9,7 +9,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 
 from app.keyboards.callback_data import SimpleAction, StatsMonth
-from app.keyboards.main_menu import main_menu_kb, month_stats_kb, settings_kb, stats_kb
+from app.keyboards.main_menu import main_menu_kb, month_stats_kb, popular_products_kb, settings_kb, stats_kb
 from app.services.order_service import OrderService
 from app.utils.formatting import order_card_text
 from app.utils.texts import (
@@ -61,6 +61,22 @@ async def cb_stats(callback: CallbackQuery, order_service: OrderService) -> None
 
     stats = await order_service.get_stats()
     await callback.message.edit_text(stats_text(stats), reply_markup=stats_kb())
+    await callback.answer()
+
+
+@router.callback_query(F.data == "stats:popular")
+async def cb_popular_products(callback: CallbackQuery, order_service: OrderService) -> None:
+    products = await order_service.get_popular_products()
+    if products:
+        lines = ["🏆 Самые популярные товары", "", "Рейтинг по количеству одинаковых товаров:"]
+        lines.extend(
+            f"{index}. {product.title} — {product.copies} шт."
+            for index, product in enumerate(products, 1)
+        )
+        text = "\n".join(lines)
+    else:
+        text = "🏆 Самые популярные товары\n\nПока нет повторяющихся товаров."
+    await callback.message.edit_text(text, reply_markup=popular_products_kb())
     await callback.answer()
 
 

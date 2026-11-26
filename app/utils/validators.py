@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 def parse_price(raw: str) -> float | None:
     """Parse a user-provided price string into a non-negative float, or None if invalid."""
-    text = raw.strip().replace(",", ".").replace(" ", "").replace("$", "")
+    text = raw.strip().replace(",", ".").replace(" ", "").replace("₴", "").replace("$", "")
     if not text:
         return None
     try:

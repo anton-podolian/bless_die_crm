@@ -15,8 +15,8 @@ STATUS_TEXT = {
 def fmt_money(value: float) -> str:
     value = float(value)
     if value == int(value):
-        return f"{int(value)}$"
-    return f"{value:.2f}$"
+        return f"{int(value)} ₴"
+    return f"{value:.2f} ₴"
 
 
 def fmt_datetime(dt) -> str:

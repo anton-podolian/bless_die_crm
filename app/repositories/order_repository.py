@@ -37,6 +37,12 @@ class OrderStats:
     average_profit: float
 
 
+@dataclass
+class PopularProduct:
+    title: str
+    copies: int
+
+
 class OrderRepository:
     """Encapsulates all database access for the Order entity."""
 
@@ -125,6 +131,18 @@ class OrderRepository:
 
     async def get_stats(self) -> OrderStats:
         return await self.get_stats_for_period()
+
+    async def get_popular_products(self, limit: int = 10) -> list[PopularProduct]:
+        """Rank product names by how many order records share the name."""
+        stmt = (
+            select(func.min(Order.title), func.count(Order.id).label("copies"))
+            .group_by(func.lower(Order.title))
+            .having(func.count(Order.id) > 1)
+            .order_by(func.count(Order.id).desc(), func.lower(Order.title).asc())
+            .limit(limit)
+        )
+        rows = (await self.session.execute(stmt)).all()
+        return [PopularProduct(title=title, copies=int(copies)) for title, copies in rows]
 
     async def get_stats_for_period(
         self, start: datetime | None = None, end: datetime | None = None
